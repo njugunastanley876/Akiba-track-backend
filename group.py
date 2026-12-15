@@ -1,4 +1,4 @@
-class group:
+class Group:
     def __init__(self, group_id, name, monthly_target, member_ids=None):
         self.group_id = group_id
         self.name = name
@@ -45,6 +45,7 @@ class group:
             monthly_target=data["monthly_target"],
             member_ids=data.get("member_ids", []),
         )
+
 
 def __str__(self):
     return f"[{self.group_id}]  {self.name} - Target:kes {self.monthly_target:,.2f}  ({len(self.members_ids)} members)"

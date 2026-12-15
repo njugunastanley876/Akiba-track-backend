@@ -1,7 +1,7 @@
 import json
 import os
 
-from group import Group
+import group as Group
 from member import Member
 from contribution import Contribution
 from payout import Payout
@@ -22,7 +22,7 @@ def load_data(filepath=DATA_FILE):
         raw = json.load(file)
 
     return {
-        "groups": [Group.from_dict(item) for item in raw.get("groups", [])],
+        "groups": [group_.Group.from_dict(item) for item in raw.get("groups", [])],
         "members": [Member.from_dict(item) for item in raw.get("members", [])],
         "contributions": [Contribution.from_dict(item) for item in raw.get("contributions", [])],
         "payouts": [Payout.from_dict(item) for item in raw.get("payouts", [])],
@@ -55,7 +55,7 @@ def create_group(data):
     name = input("Enter group name: ").strip()
     target = float(input("Enter monthly contribution target (KES): ").strip())
     gid = next_id("GRP-", data["groups"], "group_id")
-    group = Group(gid, name, target)
+    group = group_.Group(gid, name, target)
     data["groups"].append(group)
     save_data(data)
     print(f"Created group: {group}")
