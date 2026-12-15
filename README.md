@@ -1,0 +1,1 @@
+An application for managing group savings, members registration, contributions, and payouts
