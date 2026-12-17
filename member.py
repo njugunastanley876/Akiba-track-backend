@@ -1,5 +1,5 @@
 class Member:
-    def _init_(self, member_id, name, phone, group_ids=None):
+    def __init__(self, member_id, name, phone, group_ids=None):
         self.member_id = member_id
         self.name = name
         self.phone = phone
